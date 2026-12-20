@@ -10,17 +10,69 @@ function Navbar() {
 
   const { currentUser, signOut } = useAuthStore();
 
+  const [navbarHidden, setNavbarHidden] = useState(false);
   const [kitchenOpen, setKitchenOpen] = useState(false);
   const [promptPage, setPromptPage] = useState<
     "myRecipes" | "savedRecipes" | null
   >(null);
 
+  const headerRef = useRef<HTMLElement>(null);
   const kitchenRef = useRef<HTMLDivElement>(null);
   const kitchenButton = useRef<HTMLButtonElement>(null);
 
   const kitchenActive =
     location.pathname === "/myRecipes" ||
     location.pathname === "/savedRecipes";
+
+  useEffect(() => {
+    const hideDistance = 600;
+
+    function getPageScroll() {
+      const scrollLimit = Math.max(
+        0,
+        document.documentElement.scrollHeight -
+          document.documentElement.clientHeight
+      );
+
+      return Math.max(0, Math.min(window.scrollY, scrollLimit));
+    }
+
+    let previousScrollY = getPageScroll();
+    let downwardDistance = 0;
+
+    setNavbarHidden(false);
+
+    function handlePageScroll() {
+      const currentScrollY = getPageScroll();
+
+      if (
+        currentScrollY === 0 ||
+        currentScrollY < previousScrollY ||
+        headerRef.current?.querySelector(".navbar :focus-visible")
+      ) {
+        downwardDistance = 0;
+        setNavbarHidden(false);
+      } else if (currentScrollY > previousScrollY) {
+        downwardDistance += currentScrollY - previousScrollY;
+
+        if (
+          downwardDistance >= hideDistance &&
+          currentScrollY >= (headerRef.current?.offsetHeight ?? 0)
+        ) {
+          setNavbarHidden(true);
+          setKitchenOpen(false);
+        }
+      }
+
+      previousScrollY = currentScrollY;
+    }
+
+    window.addEventListener("scroll", handlePageScroll, { passive: true });
+
+    return () => {
+      window.removeEventListener("scroll", handlePageScroll);
+    };
+  }, [location.key]);
 
   useEffect(() => {
     if (!kitchenOpen) return;
@@ -60,8 +112,19 @@ function Navbar() {
   }
 
   return (
-    <header className="header">
-      <nav className="navbar" aria-label="Good Food navigation">
+    <header
+      ref={headerRef}
+      className={`header${navbarHidden ? " navbar-hidden" : ""}`}
+    >
+      <nav
+        className="navbar"
+        aria-label="Good Food navigation"
+        onFocus={(event) => {
+          if (event.target.matches(":focus-visible")) {
+            setNavbarHidden(false);
+          }
+        }}
+      >
         <div className="nav-links">
           <NavLink to="/" end>
             Home

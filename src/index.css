@@ -2090,8 +2090,14 @@ body {
 /* Kitchen dropdown */
 
 .header {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 20;
+  transition: transform 0.5s ease;
+}
+
+.header.navbar-hidden {
+  transform: translateY(-100%);
 }
 
 .kitchen-menu {
@@ -2208,6 +2214,10 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .header {
+    transition: none;
+  }
+
   .kitchen-dropdown {
     animation: none;
   }
