@@ -21,28 +21,28 @@ function Footer() {
 
         <nav className="footer-menu" aria-label="Footer navigation">
           <Link to="/about">
-            about
+            About
           </Link>
 
           <Link to="/recipes">
-            recipes
+            Recipes
           </Link>
 
           {currentUser ? (
             <Link to="/myRecipes">
-              my kitchen
+              My kitchen
             </Link>
           ) : (
             <button
               type="button"
               onClick={() => setShowKitchenPrompt(true)}
             >
-              my kitchen
+              My kitchen
             </button>
           )}
 
-          <Link to="/privacy">privacy</Link>
-          <Link to="/contact">contact</Link>
+          <Link to="/privacy">Privacy</Link>
+          <Link to="/contact">Contact</Link>
         </nav>
 
         <div className="footer-social">
