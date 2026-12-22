@@ -3,6 +3,7 @@ import { create } from "zustand";
 import type { Recipe, RecipeInput } from "../types/Recipe";
 import { getRecipes } from "../services/recipeService";
 import { useAuthStore } from "./useAuthStore";
+import { useSavedRecipesStore } from "./useSavedRecipesStore";
 
 type RecipeStore = {
   recipesList: Recipe[];
@@ -46,8 +47,16 @@ export const useRecipeStore = create<RecipeStore>((set, get) => ({
 
     if (!accountName) return null;
 
-    const nextId =
-      Math.max(0, ...get().recipesList.map((dish) => dish.id)) + 1;
+    const bookmarkedIds = Object.values(
+        useSavedRecipesStore.getState().savedByUser
+    ).flat();
+
+      const nextId =
+        Math.max(
+          0,
+          ...get().recipesList.map((dish) => dish.id),
+          ...bookmarkedIds
+        ) + 1;
 
     const newDish: Recipe = {
       ...recipeDraft,

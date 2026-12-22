@@ -49,7 +49,7 @@ function EditRecipe() {
     return (
       <section>
         <h1>Recipe cannot be edited</h1>
-        <p>Original MyDish recipes cannot be changed.</p>
+        <p>Original Good Food recipes cannot be changed.</p>
         <Link to={`/recipes/${pickedDish.id}`}>
           Back to Recipe
         </Link>

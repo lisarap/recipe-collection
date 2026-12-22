@@ -1,5 +1,5 @@
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useId } from "react";
 import { useNavigate } from "react-router-dom";
 
 const promptMessages = {
@@ -36,7 +36,8 @@ function AuthPrompt({
   const navigate = useNavigate();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const signInRef = useRef<HTMLButtonElement>(null);
-
+  const promptTitleId = useId();
+  const promptDescriptionId = useId();
   const promptText = promptMessages[promptType];
 
   useEffect(() => {
@@ -68,8 +69,8 @@ function AuthPrompt({
     <dialog
       ref={dialogRef}
       className="auth-dialog"
-      aria-labelledby="auth-dialog-title"
-      aria-describedby="auth-dialog-description"
+      aria-labelledby={promptTitleId}
+      aria-describedby={promptDescriptionId}
       onClose={onClose}
     >
       <button
@@ -85,13 +86,13 @@ function AuthPrompt({
         ♡
       </div>
 
-      <h2 id="auth-dialog-title">
-        {promptText.title}
-      </h2>
+        <h2 id={promptTitleId}>
+          {promptText.title}
+        </h2>
 
-      <p id="auth-dialog-description">
-        {promptText.message}
-      </p>
+        <p id={promptDescriptionId}>
+          {promptText.message}
+        </p>
 
       <div className="auth-dialog-actions">
         <button
