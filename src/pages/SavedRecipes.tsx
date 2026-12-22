@@ -27,12 +27,12 @@ function SavedRecipes() {
         (dish.isUserRecipe !== true || dish.isPublished === true)
     );
 
-  if (!hasLoaded || fetchingDishes) {
-    return <p role="status">Loading recipes...</p>;
-  }
-
   if (loadError) {
     return <p role="alert">{loadError}</p>;
+  }
+
+  if (!hasLoaded || fetchingDishes) {
+    return <p role="status">Loading recipes...</p>;
   }
 
   return (
