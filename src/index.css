@@ -1044,7 +1044,7 @@ body {
 }
 
 .logout-btn:hover {
-  background-color: #77774e;
+  background-color: #656542;
 }
 
 .main-content.home-content {
@@ -2635,7 +2635,7 @@ body {
 
 .footer-bottom {
   width: 100%;
-  background-color: #939260;
+  background-color: #74734b;
   color: white;
   padding: 17px 25px;
   display: flex;

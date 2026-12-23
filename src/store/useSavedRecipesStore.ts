@@ -15,7 +15,9 @@ export const useSavedRecipesStore = create<SavedRecipesStore>()(
 
       toggleSaved: (accountName, recipeId) => {
         set((current) => {
-          const savedIds = current.savedByUser[accountName] ?? [];
+          const savedIds = Array.isArray(current.savedByUser[accountName])
+            ? current.savedByUser[accountName]
+            : [];
           const alreadySaved = savedIds.includes(recipeId);
 
           return {

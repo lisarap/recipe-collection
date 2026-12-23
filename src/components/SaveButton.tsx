@@ -24,8 +24,9 @@ function SaveButton({
 
   const [showPrompt, setShowPrompt] = useState(false);
 
-  const savedIds = currentUser
-    ? savedByUser[currentUser] ?? []
+   const savedIds =
+  currentUser && Array.isArray(savedByUser[currentUser])
+    ? savedByUser[currentUser]
     : [];
 
   const isSaved = savedIds.includes(recipeId);

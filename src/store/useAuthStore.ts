@@ -8,7 +8,7 @@ type AuthStore = {
 };
 
 function getSavedUser() {
-  const savedToken = sessionStorage.getItem("mydishToken");
+  const savedToken = sessionStorage.getItem("goodfoodToken");
 
   if (savedToken?.startsWith("demo:")) {
     return savedToken.slice(5);
@@ -23,18 +23,24 @@ export const useAuthStore = create<AuthStore>((set) => ({
   signIn: (accountName, password) => {
     const cleanName = accountName.trim().toLowerCase();
 
-    if (!/^[a-z0-9_]{3,20}$/.test(cleanName) || password !== "demo123") {
-      return false;
-    }
+    const reservedNames = ["constructor", "__proto__"];
 
-    sessionStorage.setItem("mydishToken", `demo:${cleanName}`);
+      if (
+        !/^[a-z0-9_]{3,20}$/.test(cleanName) ||
+        reservedNames.includes(cleanName) ||
+        password !== "demo123"
+      ) {
+        return false;
+      }
+
+    sessionStorage.setItem("goodfoodToken", `demo:${cleanName}`);
 
     set({ currentUser: cleanName });
     return true;
   },
 
   signOut: () => {
-    sessionStorage.removeItem("mydishToken");
+    sessionStorage.removeItem("goodfoodToken");
     set({ currentUser: null });
   }
 }));
