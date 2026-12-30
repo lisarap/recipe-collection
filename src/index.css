@@ -309,9 +309,36 @@ body {
 }
 
 .back-link {
-  display: inline-block;
-  margin-bottom: 25px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding: 11px 20px;
+  background-color: #e9eddf;
   color: #385c44;
+  border: 1px solid #d4ddc9;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.back-link::before {
+  content: "←";
+  font-size: 20px;
+  line-height: 1;
+}
+
+.back-link:hover {
+  background-color: #385c44;
+  color: white;
+  border-color: #385c44;
+}
+
+.back-link:focus-visible {
+  outline: 2px solid #385c44;
+  outline-offset: 4px;
 }
 
 .recipe-details h1 {
