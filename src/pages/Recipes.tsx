@@ -45,7 +45,7 @@ function Recipes() {
     return (
       <section>
         <p role="alert">{loadError}</p>
-        <button type="button" onClick={loadRecipes}>
+        <button type="button" className="save-recipe-btn" onClick={loadRecipes} >
           Try again
         </button>
       </section>
