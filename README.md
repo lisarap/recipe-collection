@@ -60,17 +60,23 @@ Original recipes is only for reading. You can remove your uploaded recipes and t
 
 ## 4. Screenshots of key pages
 
-![Good Food homepage](screenshots/home.jpg)
+### Good Food Homepage
+![Good Food homepage](screenshots/home.png)
 
-![Recipe search and filters](screenshots/recipes.jpg)
+### Recipe Search and Filters
+![Recipe search and filters](screenshots/recipes.png)
 
-![Fluffy Pancakes recipe](screenshots/pancakes.jpg)
+### Fluffy Pancakes Recipe
+![Fluffy Pancakes recipe](screenshots/pancakes.png)
 
-![Saved Recipes](screenshots/saved.jpg)
+### Saved Recipes
+![Saved Recipes](screenshots/saved.png)
 
-![Adding Cinnamon Toast](screenshots/add.jpg)
+### Adding Cinnamon Toast
+![Adding Cinnamon Toast](screenshots/add.png)
 
-![Confirming publication](screenshots/publish.jpg)
+### Publishing a Recipe
+![Confirming publication](screenshots/publish.png)
 
 ## 5. Explanation of the JSON data structure
 
