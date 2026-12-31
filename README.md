@@ -96,20 +96,20 @@ When the code is pushed to `main`, GitHub Actions runs the tests, builds the sit
 
 
 ## 7. Reflection
+For my ACSD assignment, I decided to create a recipe collection website because I wanted to build something creative and colourful. Additionally, I thought that implementing CRUD operations, searching, and filtering on a recipe website would be easy for me.
 
-I started this project as my coursework for the ACSD module. I chose this recipe website because I wanted to build something creative and colourful. So, I thought a recipe collection website would really suit me. At first, I wanted to build only a recipe collection website where people could browse recipes. But then I wanted to add some more interesting options, like letting users add their own recipes and share them with the community.
+MyDish was my original name for the website, but later the Good Food name suddenly came into my mind and seemed to be very unique. I added twenty more recipes after adding ten in the beginning. I eventually made the decision to allow users to upload their own recipes and chose whether to publish or keep them secret. I think that feature made the GoodFood Website more interesting. Initially, I simply wanted people to browse recipes.
 
-First, I had to read the coursework specification and identify the requirements. Also, another reason I chose a recipe collection website was that I thought it would be easy to implement all the CRUD operations, search, filtering and interactive features.
+During development, I became confused by the fact that, while using the same laptop, I was unable to view the recipe that I published using Safari when I went to the website from Chrome. I learned how client side storage functions and why the data was not transferred between browsers after investigating it. While I'm working on this I also got a better understanding of how different types of browser storage work. For example, I used sessionStorage to keep users logged in even after refreshing the page. While learning about this, I found out that storing authentication tokens this way also has some security risks, as they can be accessed through JavaScript during an XSS attack.
 
-I created a Git repository, and then, step by step , as I completed different parts of the project, I committed my code. Also, when I initially started the project, I named it MyDish. Later, I thought Good Food would be a nice name, so I changed it. I was planning to add ten recipes at first, but then I felt like it wasn't enough, so I added another 20 AI-generated recipes.
+Something I really enjoyed about this project was designing the website in Canva, experimenting with different layouts and recreating the design using React. I also learnt how to reuse components without writing the same code again and again and how to manage data across different pages using Zustand.
 
-The technologies I used in this project were React, TypeScript, Vite, Zustand, Axios, React Router and Vitest.
+Since in the coursework they haven't asked us to build a real backend, I implemented a simulated login system using a username and a demo password to demonstrate how authentication works in here but if I had to develop this website further, I'd like to include a proper login system and a database. So the users are able to access their own recipes even after a refresh and it will give them the ability to view their own recipes from different devices.
+Because some of the technologies were new to me, I used AI (only Chatgpt was used)  to understand certain concepts, such as how Zustand works. I also used it to prepare the recipe data, help with resolve coding errors I came across during testing and deployment, as well as to shape up my README file.
 
-Some of the features I successfully implemented were CRUD functionality, the login and logout system, the ability to keep recipes private or publish them, search functionality and responsive layouts.
-
-What I have learned from this project is that it is really essential to pay attention to every detail in the UI design and to have patience when resolving technical issues. I also had to learn some unfamiliar technologies, and I got some advice from my friends as well.
+Overall, I learnt a lot while working on this project. One thing I realised is that no error is too small to ignore when it comes to coding. Even the smallest mistake can cause problems later on, so it's always better to fix it first when you notice it and move on. I also realised that sometimes a simple conversation with a friend can help solve an issue much faster than relying on AI for everything. Looking back at where I started, I'm quite happy with how Good Food turned out and how much I learnt along the way.
 
 
 ## 8. AI usage declaration
 
-I used AI to explain React and how Zustand works and why I should use it, check errors in the code, to prepare recipe data, fix some issues in the tests I have created and help with deployent. I also used it to help me shape up this README file. 
+I used AI (ChatGPT) to explain React and how Zustand works and why I should use it, check errors in the code, to prepare recipe data, fix some issues in the tests I have created and help with deployent. I also used it to help me shape up this README file. 
